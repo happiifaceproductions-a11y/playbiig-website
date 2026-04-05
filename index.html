@@ -73,6 +73,16 @@
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
     }
+    /* Footer nav must NOT inherit the fixed positioning */
+    footer nav {
+      position: static;
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border: none;
+      padding: 0;
+      z-index: auto;
+    }
     .nav-logo {
       font-family: 'Syne', sans-serif;
       font-weight: 800;
@@ -1324,6 +1334,125 @@
       .team-card:last-child { border-bottom: none; }
     }
 
+    /* ─── MOBILE (≤480px) ──────────────────── */
+    @media (max-width: 480px) {
+
+      /* Nav — hide email, keep logo + apply */
+      nav { padding: 16px 20px; }
+      .nav-email { display: none; }
+      .nav-apply { font-size: 9px; padding: 8px 14px; }
+
+      /* Global section padding */
+      section { padding: 64px 20px; }
+      .hero { padding: 100px 20px 0; }
+      .dayinlife { padding: 64px 20px; }
+
+      /* Hero headline — tighter for narrow screens */
+      .hero { overflow: visible; }
+      .hero-headline { font-size: clamp(38px, 10vw, 56px); letter-spacing: -0.02em; line-height: 0.95; }
+      .hero-headline .line { overflow: visible; }
+      .hero-eyebrow { font-size: 9px; letter-spacing: 0.12em; }
+      .hero-desc { font-size: 15px; }
+      .hero-sub { margin-top: 36px; }
+      .hero-action-row { flex-wrap: wrap; gap: 16px; }
+      .hero-micro { font-size: 9px; }
+
+      /* Stats strip */
+      .hero-stats { grid-template-columns: 1fr 1fr; gap: 0; }
+      .stat { padding: 28px 16px; }
+      .stat-num { font-size: clamp(28px, 7vw, 44px); }
+      .stat-label { font-size: 9px; }
+
+      /* Ticker */
+      .ticker-track { animation-duration: 22s; }
+
+      /* Section labels */
+      .section-label { font-size: 9px; letter-spacing: 0.12em; margin-bottom: 36px; }
+
+      /* Services */
+      .services-grid { grid-template-columns: 1fr; }
+      .service-col { padding: 36px 24px; }
+      .service-num { font-size: 9px; }
+      .service-title { font-size: clamp(36px, 9vw, 56px); }
+      .service-desc { font-size: 13px; }
+      .service-items li { font-size: 12px; }
+
+      /* Results */
+      .results-strip { grid-template-columns: 1fr; }
+      .result-card { padding: 36px 24px; }
+      .result-num { font-size: clamp(36px, 10vw, 56px); }
+      .result-desc { font-size: 13px; }
+
+      /* System map diagram */
+      .sysmap-section { padding: 60px 20px; }
+      .sysmap-head { flex-direction: column; gap: 16px; align-items: flex-start; }
+      .sysmap-title { font-size: clamp(28px, 7vw, 44px); }
+      .diag-canvas { max-width: 100%; overflow: hidden; }
+      .sysmap-items { grid-template-columns: 1fr; }
+      .si-row { font-size: 12px; padding: 14px 0; }
+
+      /* Packages */
+      .packages-grid { grid-template-columns: 1fr; }
+      .package-card { padding: 36px 24px; }
+      .package-price { font-size: clamp(32px, 8vw, 48px); }
+      .package-name { font-size: 9px; }
+      .package-desc { font-size: 13px; }
+      .coming-soon-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .coming-soon-item { font-size: 9px; padding: 10px 12px; }
+
+      /* Roadmap */
+      .roadmap-strip { flex-direction: column; }
+      .roadmap-item { padding: 28px 0; border-right: none; border-bottom: 1px solid var(--border-strong); }
+      .roadmap-item:last-child { border-bottom: none; }
+      .roadmap-step { font-size: 9px; }
+      .roadmap-label { font-size: 13px; }
+
+      /* Apply section */
+      .apply-inner { grid-template-columns: 1fr; gap: 40px; }
+      .apply-heading { font-size: clamp(32px, 8vw, 48px); }
+      .apply-sub { font-size: 13px; }
+
+      /* Day in the Life */
+      .dayinlife-inner { grid-template-columns: 1fr; gap: 40px; }
+      .dayinlife-left h2 { font-size: clamp(36px, 9vw, 52px); line-height: 0.95; }
+      .dayinlife-left p { font-size: 13px; }
+      .story-time { font-size: 9px; }
+      .story-line { font-size: 14px; }
+      .story-kicker { font-size: 14px; }
+
+      /* Portal section */
+      .portal-section { padding: 64px 20px; }
+      .portal-grid { grid-template-columns: 1fr; gap: 40px; }
+      .portal-heading { font-size: clamp(36px, 9vw, 52px); line-height: 0.95; }
+      .portal-intro { font-size: 14px; max-width: 100%; }
+      .portal-cs-pill { font-size: 8px; }
+      .portal-step { gap: 12px; padding: 16px 0; }
+      .ps-num { font-size: 8px; }
+      .ps-title { font-size: 12px; }
+      .ps-desc { font-size: 12px; }
+      .portal-cta { font-size: 9px; padding: 12px 20px; }
+      /* Browser frame — constrain width, hide floating phone on small screens */
+      .browser-frame { border-radius: 8px; overflow: hidden; }
+      .browser-frame img { max-height: 280px; width: 100%; object-fit: cover; object-position: top; }
+      .browser-bar { height: 30px; }
+      .bc-url { font-size: 8px; }
+      .portal-phone-float { display: none; }
+
+      /* Team */
+      .team-grid { grid-template-columns: 1fr; }
+      .team-card { padding: 32px 24px; border-right: none; border-bottom: 1px solid var(--border-strong); }
+      .team-card:last-child { border-bottom: none; }
+      .team-name { font-size: 15px; }
+      .team-role { font-size: 10px; }
+      .team-bio { font-size: 12px; }
+
+      /* Footer */
+      footer { flex-direction: column; gap: 12px; padding: 28px 20px; }
+      .footer-copy { font-size: 9px; }
+      .footer-links { gap: 16px; flex-wrap: wrap; }
+      .footer-links a { font-size: 9px; }
+    }
+
     /* ─── SKIP LINK ────────────────────────── */
     .skip-link {
       position: absolute;
@@ -1983,7 +2112,7 @@
               <span class="bc-dot bc-green"></span>
               <div class="bc-url">app.playbiig.com / dashboard</div>
             </div>
-            <img src="portal-demo-light.gif" alt="PLAYBIIG client portal — Brand Overview, Content Queue, and AI Flag Detection" loading="lazy">
+            <img src="portal-demo-light.gif" alt="PLAYBIIG client portal — Brand Overview, Content Queue, and AI Flag Detection">
           </div>
           <div class="portal-phone-float">
             <img src="portal-demo-mobile.gif" alt="PLAYBIIG client portal on mobile" loading="lazy">
