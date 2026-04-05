@@ -1372,8 +1372,8 @@
       /* Services */
       .services-grid { grid-template-columns: 1fr; }
       .service-col { padding: 36px 24px; }
-      .service-num { font-size: 9px; }
-      .service-title { font-size: clamp(36px, 9vw, 56px); }
+      .service-number { font-size: 9px; }
+      .service-heading { font-size: clamp(28px, 7vw, 40px); letter-spacing: -0.02em; }
       .service-desc { font-size: 13px; }
       .service-items li { font-size: 12px; }
 
@@ -1422,8 +1422,8 @@
 
       /* Portal section */
       .portal-section { padding: 64px 20px; }
-      .portal-grid { grid-template-columns: 1fr; gap: 40px; }
-      .portal-heading { font-size: clamp(36px, 9vw, 52px); line-height: 0.95; }
+      .portal-grid { grid-template-columns: 1fr; gap: 36px; }
+      .portal-heading { font-size: clamp(32px, 8vw, 48px); line-height: 0.95; }
       .portal-intro { font-size: 14px; max-width: 100%; }
       .portal-cs-pill { font-size: 8px; }
       .portal-step { gap: 12px; padding: 16px 0; }
@@ -1431,11 +1431,8 @@
       .ps-title { font-size: 12px; }
       .ps-desc { font-size: 12px; }
       .portal-cta { font-size: 9px; padding: 12px 20px; }
-      /* Browser frame — constrain width, hide floating phone on small screens */
-      .browser-frame { border-radius: 8px; overflow: hidden; }
-      .browser-frame img { max-height: 280px; width: 100%; object-fit: cover; object-position: top; }
-      .browser-bar { height: 30px; }
-      .bc-url { font-size: 8px; }
+      /* Hide device mockup on mobile — show text + CTA only */
+      .portal-right { display: none; }
       .portal-phone-float { display: none; }
 
       /* Team */
