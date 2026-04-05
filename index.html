@@ -1,0 +1,2649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlayBiig | AI Content Agency for Fashion, Beauty & Tech Founders</title>
+  <meta name="description" content="PlayBiig runs your brand's content end-to-end using AI — built exclusively for fashion, beauty and tech founders. Approve. We execute. Spots are limited. Apply now.">
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://playbiig.com"/>
+
+  <!-- Open Graph -->
+  <meta property="og:type"        content="website">
+  <meta property="og:url"         content="https://playbiig.com">
+  <meta property="og:title"       content="PlayBiig | AI Content Agency for Fashion, Beauty & Tech Founders">
+  <meta property="og:description" content="9 AI specialists running your brand's content end-to-end. Built exclusively for fashion, beauty and tech founders. Spots are limited.">
+  <meta property="og:image"       content="https://playbiig.com/og-image.jpg">
+  <meta property="og:image:width"  content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name"   content="PlayBiig">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:site"        content="@playbiig">
+  <meta name="twitter:title"       content="PlayBiig | AI Content Agency for Fashion, Beauty & Tech Founders">
+  <meta name="twitter:description" content="9 AI specialists running your brand's content end-to-end. Built exclusively for fashion, beauty and tech founders. Spots are limited.">
+  <meta name="twitter:image"       content="https://playbiig.com/og-image.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:         #080808;
+      --white:         #F2F0EC;
+      --acid:          #CCFF00;
+      --acid-dim:      rgba(204,255,0,0.1);
+      --gray:          #888888;
+      --gray-light:    rgba(242,240,236,0.70);
+      --border:        rgba(242,240,236,0.08);
+      --border-mid:    rgba(242,240,236,0.13);
+      --border-strong: rgba(242,240,236,0.18);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ─── NAV ─────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 48px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(8,8,8,0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    .nav-logo span { color: var(--acid); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gray-light);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--black);
+      background: var(--acid);
+      padding: 11px 24px;
+      text-decoration: none;
+      transition: opacity 0.15s, transform 0.15s;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { opacity: 0.9; }
+    .nav-cta:active { transform: scale(0.98); }
+
+    /* ─── HERO ────────────────────────────── */
+    .hero {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 148px 48px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--acid);
+      margin-bottom: 36px;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.7s cubic-bezier(0.32,0.72,0,1),
+                  transform 0.7s cubic-bezier(0.32,0.72,0,1);
+    }
+    .hero-eyebrow.visible { opacity: 1; transform: translateY(0); }
+    .hero-headline {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(58px, 9.5vw, 136px);
+      line-height: 0.91;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+    }
+    .hero-headline .line { display: block; overflow: hidden; }
+    .hero-headline .line-inner {
+      display: block;
+      opacity: 0;
+      transform: translateY(100%);
+      transition: opacity 0.75s cubic-bezier(0.32,0.72,0,1),
+                  transform 0.75s cubic-bezier(0.32,0.72,0,1);
+    }
+    .hero-headline .line-inner.visible { opacity: 1; transform: translateY(0); }
+    .hero-headline .line:nth-child(2) .line-inner { transition-delay: 0.1s; }
+    .hero-headline .line:nth-child(3) .line-inner { transition-delay: 0.2s; }
+    .accent { color: var(--acid); }
+
+    .hero-sub {
+      margin-top: 52px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 40px;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.8s cubic-bezier(0.32,0.72,0,1) 0.42s,
+                  transform 0.8s cubic-bezier(0.32,0.72,0,1) 0.42s;
+    }
+    .hero-sub.visible { opacity: 1; transform: translateY(0); }
+    .hero-desc {
+      max-width: 460px;
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--gray-light);
+      line-height: 1.75;
+    }
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .hero-action-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .hero-micro {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gray);
+      text-align: right;
+    }
+    .btn-primary {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--black);
+      background: var(--acid);
+      padding: 15px 30px;
+      text-decoration: none;
+      display: inline-block;
+      transition: opacity 0.15s, transform 0.15s;
+      white-space: nowrap;
+    }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-ghost {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray-light);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+    .btn-ghost:hover { color: var(--white); }
+    .btn-ghost::after { content: '↓'; font-size: 14px; }
+
+    /* STATS */
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border-mid);
+      margin-top: 52px;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.7s cubic-bezier(0.32,0.72,0,1) 0.6s,
+                  transform 0.7s cubic-bezier(0.32,0.72,0,1) 0.6s;
+    }
+    .hero-stats.visible { opacity: 1; transform: translateY(0); }
+    .stat {
+      padding: 28px 32px;
+      border-right: 1px solid var(--border-mid);
+    }
+    .stat:first-child { padding-left: 0; }
+    .stat:last-child  { border-right: none; }
+    .stat-value {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-value .unit { color: var(--acid); }
+    .stat-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+
+    /* TICKER */
+    .ticker {
+      border-top: 1px solid var(--border);
+      overflow: hidden;
+      height: 46px;
+      display: flex;
+      align-items: center;
+    }
+    .ticker-track {
+      display: flex;
+      animation: ticker-scroll 36s linear infinite;
+      white-space: nowrap;
+    }
+    .ticker-item {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gray);
+      padding: 0 40px;
+      flex-shrink: 0;
+    }
+    .ticker-item .dot { color: var(--acid); margin-right: 10px; }
+    @keyframes ticker-scroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ─── SECTION BASE ────────────────────── */
+    section {
+      padding: 96px 48px;
+      border-top: 1px solid var(--border-mid);
+    }
+    .section-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 56px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border-strong);
+    }
+
+    /* ─── SERVICES ────────────────────────── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border-strong);
+    }
+    .service-col {
+      padding: 48px 40px 56px;
+      border-right: 1px solid var(--border-strong);
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s cubic-bezier(0.32,0.72,0,1),
+                  transform 0.75s cubic-bezier(0.32,0.72,0,1);
+    }
+    .service-col:last-child { border-right: none; }
+    .service-col.visible { opacity: 1; transform: translateY(0); }
+    .service-col:nth-child(2) { transition-delay: 0.1s; }
+    .service-col:nth-child(3) { transition-delay: 0.2s; }
+    .service-number {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--acid);
+      margin-bottom: 28px;
+    }
+    .service-heading {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 42px;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      line-height: 0.95;
+      margin-bottom: 24px;
+    }
+    .service-desc {
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--gray-light);
+      line-height: 1.75;
+      margin-bottom: 32px;
+    }
+    .service-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 44px;
+    }
+    .service-items li {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      color: var(--gray-light);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      line-height: 1.5;
+    }
+    .service-items li::before {
+      content: '—';
+      color: var(--acid);
+      flex-shrink: 0;
+    }
+
+    /* ─── RESULTS STRIP ───────────────────── */
+    .results-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border-strong);
+    }
+    .result-card {
+      padding: 44px 40px 48px;
+      border-right: 1px solid var(--border-strong);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s cubic-bezier(0.32,0.72,0,1),
+                  transform 0.7s cubic-bezier(0.32,0.72,0,1);
+    }
+    .result-card:last-child { border-right: none; }
+    .result-card.visible { opacity: 1; transform: translateY(0); }
+    .result-card:nth-child(2) { transition-delay: 0.12s; }
+    .result-card:nth-child(3) { transition-delay: 0.24s; }
+    .result-stat {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(36px, 4vw, 56px);
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 12px;
+      color: var(--acid);
+    }
+    .result-label {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--white);
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+    .result-brand {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gray);
+      border-top: 1px solid var(--border-strong);
+      padding-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    /* Placeholder avatar */
+    .result-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      color: var(--gray);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .result-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ─── PACKAGES ────────────────────────── */
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border-strong);
+    }
+    .package-card {
+      padding: 36px 28px 40px;
+      border-right: 1px solid var(--border-strong);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s cubic-bezier(0.32,0.72,0,1),
+                  transform 0.65s cubic-bezier(0.32,0.72,0,1);
+    }
+    .package-card:last-child { border-right: none; }
+    .package-card.visible    { opacity: 1; transform: translateY(0); }
+    .package-card:nth-child(2) { transition-delay: 0.08s; }
+    .package-card:nth-child(3) { transition-delay: 0.16s; }
+    .package-card.featured { background: var(--acid); color: var(--black); }
+    /* Coming-soon card treatment */
+    .package-card.coming-soon .package-badge {
+      background: rgba(242,240,236,0.06);
+      color: rgba(242,240,236,0.38);
+      border: 1px solid rgba(242,240,236,0.1);
+    }
+    .package-card.coming-soon .package-price,
+    .package-card.coming-soon .package-period,
+    .package-card.coming-soon .package-desc { opacity: 0.38; }
+    /* Roadmap strip */
+    .roadmap-strip {
+      border: 1px solid var(--border-strong);
+      border-top: none;
+      display: flex;
+      align-items: center;
+      padding: 0;
+      overflow: hidden;
+    }
+    .roadmap-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(242,240,236,0.3);
+      padding: 16px 24px;
+      border-right: 1px solid var(--border-strong);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .roadmap-label::before {
+      content: '◆';
+      color: rgba(204,255,0,0.4);
+      margin-right: 10px;
+      font-size: 7px;
+    }
+    .roadmap-items {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      flex: 1;
+    }
+    .roadmap-item {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(242,240,236,0.25);
+      padding: 16px 20px;
+      border-right: 1px solid var(--border);
+    }
+    .roadmap-item:last-child { border-right: none; }
+    @media (max-width: 900px) {
+      .roadmap-strip { flex-direction: column; align-items: flex-start; }
+      .roadmap-label { border-right: none; border-bottom: 1px solid var(--border-strong); width: 100%; }
+      .roadmap-item { padding: 12px 20px; }
+    }
+    .package-badge {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: var(--black);
+      color: var(--acid);
+      padding: 4px 8px;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+    .package-badge.hidden { visibility: hidden; }
+    .package-name {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 16px;
+    }
+    .package-card.featured .package-name { color: rgba(8,8,8,0.55); }
+    .package-price {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 6px;
+      word-break: keep-all;
+      white-space: nowrap;
+    }
+    .package-period {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 24px;
+    }
+    .package-card.featured .package-period { color: rgba(8,8,8,0.5); }
+    .package-divider { height: 1px; background: var(--border-strong); margin-bottom: 20px; }
+    .package-card.featured .package-divider { background: rgba(8,8,8,0.15); }
+    .package-desc { font-size: 12px; font-weight: 300; color: var(--gray-light); line-height: 1.65; }
+    .package-card.featured .package-desc { color: rgba(8,8,8,0.68); }
+
+    /* MID-PAGE CTA */
+    .mid-cta {
+      margin-top: 48px;
+      padding: 32px 40px;
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .mid-cta-text {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+    .mid-cta-sub {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-top: 6px;
+    }
+
+    /* ─── HOW IT WORKS ────────────────────── */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--border-strong);
+    }
+    .step {
+      padding: 48px 36px 52px;
+      border-right: 1px solid var(--border-strong);
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s cubic-bezier(0.32,0.72,0,1),
+                  transform 0.75s cubic-bezier(0.32,0.72,0,1);
+    }
+    .step:last-child { border-right: none; }
+    .step.visible    { opacity: 1; transform: translateY(0); }
+    .step:nth-child(2) { transition-delay: 0.1s; }
+    .step:nth-child(3) { transition-delay: 0.2s; }
+    .step:nth-child(4) { transition-delay: 0.3s; }
+    .step-number {
+      font-family: 'Space Mono', monospace;
+      font-size: 52px;
+      font-weight: 700;
+      color: var(--border-strong);
+      line-height: 1;
+      margin-bottom: 28px;
+      letter-spacing: -0.02em;
+    }
+    .step-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      line-height: 1.1;
+    }
+    .step-desc { font-size: 14px; font-weight: 300; color: var(--gray-light); line-height: 1.75; }
+    .step-tag {
+      margin-top: 28px;
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--acid);
+      border-top: 1px solid var(--border-mid);
+      padding-top: 20px;
+    }
+
+    /* ─── SYSTEM MAP v2 ──────────────────────── */
+    .sysmap-section {
+      padding: 120px 48px;
+      border-top: 1px solid var(--border);
+      background: radial-gradient(ellipse 65% 65% at 50% 48%, rgba(204,255,0,0.03) 0%, transparent 70%);
+    }
+    .sysmap-header {
+      max-width: 640px;
+      margin-bottom: 72px;
+    }
+    .sysmap-header h2 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(38px, 5vw, 68px);
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .sysmap-header p {
+      font-size: 16px;
+      color: var(--gray-light);
+      max-width: 460px;
+      line-height: 1.75;
+    }
+    .sysmap-diagram {
+      width: calc(100% + 96px);   /* break out of section's 48px horizontal padding */
+      margin: 0 -48px;
+      position: relative;
+    }
+    .sysmap-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+    /* SVG node + line styles (set via CSS for hover/active states) */
+    .diag-node-group {
+      cursor: pointer;
+      transition: opacity 0.6s cubic-bezier(.32,.72,0,1),
+                  transform 0.22s cubic-bezier(.32,.72,0,1);
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      outline: none;   /* kill default browser focus ring */
+    }
+    .diag-node-group:focus-visible .node-circle {
+      stroke: rgba(204,255,0,0.6);
+      stroke-width: 1.5;
+    }
+    .sysmap-diagram.revealed .diag-node-group { opacity: 1; }
+    .diag-node-group:hover { transform: scale(1.12); }
+    .diag-node-group:hover .node-circle {
+      fill: rgba(255,255,255,0.10);
+      stroke: rgba(255,255,255,0.6);
+      stroke-width: 1.5;
+    }
+    .diag-node-group:hover .node-lbl { fill: #CCFF00; }
+    .diag-node-group:hover .node-num { fill: rgba(204,255,0,0.7); }
+    .diag-node-group.sm-active .node-circle {
+      fill: rgba(204,255,0,0.13);
+      stroke: #CCFF00;
+      stroke-width: 1.5;
+    }
+    .diag-node-group.sm-active .node-num   { fill: #CCFF00; }
+    .diag-node-group.sm-active .node-lbl   { fill: #CCFF00; }
+    .diag-node-group.sm-active .node-tag   { fill: rgba(204,255,0,0.55); }
+    /* Center node hover */
+    .diag-center-group {
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(.32,.72,0,1);
+      transform-box: fill-box;
+      transform-origin: center;
+      outline: none;
+    }
+    .diag-center-group:hover { transform: scale(1.06); }
+    .diag-center-group:hover .center-circle { fill: rgba(204,255,0,0.13); }
+    .diag-center-group:focus-visible .center-circle { stroke: rgba(204,255,0,0.8); stroke-width: 2; }
+    /* SVG tilt smooth reset */
+    .sysmap-svg { will-change: transform; }
+    .diag-center-pulse {
+      fill: none;
+      stroke: #CCFF00;
+      stroke-width: 1;
+      transform-box: fill-box;
+      transform-origin: center center;
+      animation: cpulse 3s ease-out infinite;
+    }
+    .diag-center-pulse.d2 { animation-delay: 1.5s; }
+    @keyframes cpulse {
+      0%   { transform: scale(1);   opacity: .55; }
+      100% { transform: scale(1.7); opacity: 0; }
+    }
+    /* Shimmer ping (JS-created element) */
+    .node-shimmer-el {
+      fill: none;
+      stroke: #CCFF00;
+      stroke-width: 1.5;
+      pointer-events: none;
+    }
+    /* Orbit ring slow rotation */
+    .diag-orbit-ring {
+      animation: orbitSpin 28s linear infinite;
+      transform-origin: 600px 325px;
+    }
+    @keyframes orbitSpin {
+      to { transform: rotate(360deg); }
+    }
+    /* Node outer glow breath */
+    @keyframes nodeGlow {
+      0%,100% { opacity: 0; }
+      50%      { opacity: 1; }
+    }
+    .sysmap-diagram.revealed .node-glow {
+      animation: nodeGlow 3.2s ease-in-out infinite;
+    }
+    /* Center "RUNNING" blink */
+    @keyframes runBlink {
+      0%,48%,52%,100% { opacity: 0.5; }
+      50%              { opacity: 1; }
+    }
+    .diag-running-txt { animation: runBlink 2.4s ease-in-out infinite; }
+    /* Ticker */
+    .sysmap-ticker-wrap {
+      margin-top: 32px;
+      overflow: hidden;
+      position: relative;
+    }
+    .sysmap-ticker-wrap::before,.sysmap-ticker-wrap::after {
+      content:'';
+      position:absolute; top:0; bottom:0; width:60px; z-index:1; pointer-events:none;
+    }
+    .sysmap-ticker-wrap::before { left:0;  background:linear-gradient(to right, var(--black), transparent); }
+    .sysmap-ticker-wrap::after  { right:0; background:linear-gradient(to left,  var(--black), transparent); }
+    .sysmap-ticker-track {
+      display: inline-flex;
+      animation: sticker 48s linear infinite;
+      white-space: nowrap;
+    }
+    @keyframes sticker { 0% { transform:translateX(0); } 100% { transform:translateX(-50%); } }
+    .sysmap-ticker-item {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.09em;
+      color: rgba(255,255,255,0.22);
+      padding: 8px 28px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+      border-right: 1px solid rgba(255,255,255,0.05);
+    }
+    .sysmap-ticker-item::before { content:'●'; color:var(--acid); font-size:5px; }
+    /* Info panel */
+    .sysmap-info {
+      max-width: 800px;
+      margin: 40px auto 0;
+    }
+    .sysmap-info-empty {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      border: 1px dashed var(--border-mid);
+    }
+    .sysmap-info-hint {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(242,240,236,0.25);
+    }
+    .sysmap-info-panel {
+      display: grid;
+      grid-template-columns: 210px 1fr;
+      border: 1px solid var(--border-mid);
+      animation: infoin .28s cubic-bezier(.32,.72,0,1);
+    }
+    @keyframes infoin { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+    .sysmap-info-left  { padding:32px 24px; border-right:1px solid var(--border); }
+    .sysmap-info-right { padding:32px 28px; }
+    .si-idx  { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:.12em; color:var(--acid); margin-bottom:10px; text-transform:uppercase; }
+    .si-name { font-family:'Syne',sans-serif; font-weight:800; font-size:20px; letter-spacing:-.02em; line-height:1.1; margin-bottom:8px; }
+    .si-tag  { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:.1em; color:rgba(255,255,255,.3); text-transform:uppercase; }
+    .si-desc { font-size:15px; line-height:1.8; color:var(--gray-light); margin-bottom:20px; }
+    .si-metric {
+      display:flex; align-items:flex-start; gap:10px;
+      padding:13px 16px;
+      background:rgba(204,255,0,0.04);
+      border:1px solid rgba(204,255,0,0.12);
+      font-family:'Space Mono',monospace;
+      font-size:9px; letter-spacing:.08em; color:rgba(242,240,236,.5);
+      text-transform:uppercase; line-height:1.7;
+    }
+    .si-gem { color:var(--acid); flex-shrink:0; }
+    @media (max-width:900px) {
+      .sysmap-section { padding:80px 24px; }
+      .sysmap-diagram { width: calc(100% + 48px); margin: 0 -24px; }
+      .sysmap-info-panel { grid-template-columns:1fr; }
+      .sysmap-info-left  { border-right:none; border-bottom:1px solid var(--border); padding:24px; }
+      .sysmap-info-right { padding:24px; }
+    }
+    @media (max-width:600px) {
+      .sysmap-section { padding:60px 20px; }
+      .sysmap-diagram { width: calc(100% + 40px); margin: 0 -20px; }
+    }
+
+        /* ─── DAY IN THE LIFE ─────────────────── */
+    .dayinlife {
+      background: var(--acid);
+      color: var(--black);
+      padding: 96px 48px;
+      border-top: none;
+    }
+    .dayinlife .section-label {
+      color: rgba(8,8,8,0.75);  /* raised from 0.45 → passes 4.5:1 on acid bg */
+    }
+    .dayinlife .section-label::after {
+      background: rgba(8,8,8,0.15);
+    }
+    .dayinlife-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .dayinlife-left h2 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(36px, 4.5vw, 64px);
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      line-height: 0.95;
+      margin-bottom: 24px;
+      color: var(--black);
+    }
+    .dayinlife-left p {
+      font-size: 15px;
+      font-weight: 400;
+      color: rgba(8,8,8,0.65);
+      line-height: 1.7;
+      max-width: 380px;
+    }
+    .dayinlife-story {
+      border-left: 3px solid rgba(8,8,8,0.15);
+      padding-left: 32px;
+    }
+    .story-time {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(8,8,8,0.45);
+      margin-bottom: 8px;
+    }
+    .story-line {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--black);
+      line-height: 1.65;
+      margin-bottom: 36px;
+    }
+    .story-line:last-of-type { margin-bottom: 0; }
+    .story-line strong { font-weight: 700; }
+    .story-kicker {
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(8,8,8,0.15);
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--black);
+    }
+
+    /* ─── TESTIMONIALS ────────────────────── */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border: 1px solid var(--border-strong);
+    }
+    .testimonial-card {
+      padding: 44px 36px 48px;
+      border-right: 1px solid var(--border-strong);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s cubic-bezier(0.32,0.72,0,1),
+                  transform 0.7s cubic-bezier(0.32,0.72,0,1);
+    }
+    .testimonial-card:last-child { border-right: none; }
+    .testimonial-card.visible { opacity: 1; transform: translateY(0); }
+    .testimonial-card:nth-child(2) { transition-delay: 0.12s; }
+    .testimonial-card:nth-child(3) { transition-delay: 0.24s; }
+    .testimonial-quote {
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.75;
+      margin-bottom: 32px;
+      font-style: italic;
+    }
+    .testimonial-quote::before { content: '\201C'; color: var(--acid); font-style: normal; }
+    .testimonial-quote::after  { content: '\201D'; color: var(--acid); font-style: normal; }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-top: 1px solid var(--border-strong);
+      padding-top: 24px;
+    }
+    /* Placeholder photo */
+    .author-photo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--gray);
+      overflow: hidden;
+      position: relative;
+    }
+    .author-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      position: absolute; inset: 0;
+    }
+    .author-photo .photo-placeholder {
+      font-size: 11px;
+      color: var(--gray);
+      font-family: 'Space Mono', monospace;
+    }
+    .author-info {}
+    .author-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: -0.01em;
+      margin-bottom: 2px;
+    }
+    .author-role {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+
+    /* ─── TEAM ────────────────────────────── */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border: 1px solid var(--border-strong);
+    }
+    .team-card {
+      border-right: 1px solid var(--border-strong);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s cubic-bezier(0.32,0.72,0,1),
+                  transform 0.7s cubic-bezier(0.32,0.72,0,1);
+    }
+    .team-card:last-child { border-right: none; }
+    .team-card.visible { opacity: 1; transform: translateY(0); }
+    .team-card:nth-child(2) { transition-delay: 0.1s; }
+    .team-card:nth-child(3) { transition-delay: 0.2s; }
+    .team-card:nth-child(4) { transition-delay: 0.3s; }
+    /* Photo area */
+    .team-photo {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: #111;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .team-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      position: absolute; inset: 0;
+    }
+    .team-photo-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: var(--border-strong);
+      text-align: center;
+      padding: 20px;
+    }
+    .team-photo-placeholder svg {
+      opacity: 0.3;
+    }
+    .team-photo-placeholder span {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gray);
+      opacity: 0.6;
+    }
+    .team-info {
+      padding: 28px 28px 36px;
+      border-top: 1px solid var(--border-strong);
+    }
+    .team-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .team-role {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--acid);
+      margin-bottom: 16px;
+    }
+    .team-bio {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--gray-light);
+      line-height: 1.7;
+    }
+
+    /* ─── APPLY ───────────────────────────── */
+    .apply-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 96px;
+      align-items: start;
+    }
+    .apply-left h2 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(44px, 5.5vw, 80px);
+      line-height: 0.93;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+    }
+    .apply-left p {
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--gray-light);
+      line-height: 1.75;
+      max-width: 380px;
+      margin-bottom: 36px;
+    }
+    .apply-note {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gray);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 40px;
+    }
+    .pulse-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--acid);
+      flex-shrink: 0;
+      animation: pulse-anim 2.2s ease-in-out infinite;
+    }
+    @keyframes pulse-anim {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.35; transform: scale(0.85); }
+    }
+    /* What happens next */
+    .apply-steps {
+      border-top: 1px solid var(--border-strong);
+      padding-top: 32px;
+    }
+    .apply-steps-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 20px;
+    }
+    .apply-step {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 18px;
+      align-items: flex-start;
+    }
+    .apply-step:last-child { margin-bottom: 0; }
+    .apply-step-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--acid);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .apply-step-text {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--gray-light);
+      line-height: 1.6;
+    }
+    .apply-step-text strong {
+      color: var(--white);
+      font-weight: 500;
+    }
+
+    /* FORM */
+    form { display: flex; flex-direction: column; }
+    .form-field { border-bottom: 1px solid var(--border-strong); }
+    .form-field:first-of-type { border-top: 1px solid var(--border-strong); }
+    .form-field label {
+      display: block;
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gray);
+      padding: 20px 0 8px;
+    }
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 400;
+      padding: 0 0 20px;
+      outline: none;
+      resize: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .form-field select { cursor: pointer; }
+    .form-field select option { background: #111; color: var(--white); }
+    .form-field input::placeholder,
+    .form-field textarea::placeholder { color: rgba(242,240,236,0.48); } /* raised from 0.22 → 4.5:1+ */
+    .form-submit {
+      margin-top: 36px;
+      align-self: flex-start;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--black);
+      background: var(--acid);
+      border: none;
+      padding: 16px 36px;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.15s;
+    }
+    .form-submit:hover { opacity: 0.9; }
+    .form-submit:active { transform: scale(0.98); }
+    .form-friction {
+      margin-top: 14px;
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+    .form-success {
+      display: none;
+      border: 1px solid var(--border-strong);
+      padding: 48px 40px;
+    }
+    .form-success h3 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 32px;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .form-success p {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--gray-light);
+      line-height: 1.7;
+    }
+
+    /* ─── FOOTER ──────────────────────────── */
+    footer {
+      padding: 36px 48px;
+      border-top: 1px solid var(--border-mid);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .footer-logo span { color: var(--acid); }
+    .footer-copy {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+    .footer-right { display: flex; align-items: center; gap: 32px; }
+    .footer-right a {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray-light);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-right a:hover { color: var(--acid); }
+
+    /* ─── REVEAL UTILITY ──────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.75s cubic-bezier(0.32,0.72,0,1),
+                  transform 0.75s cubic-bezier(0.32,0.72,0,1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+
+    /* ─── RESPONSIVE ──────────────────────── */
+    @media (max-width: 1200px) {
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .team-card:nth-child(2) { border-right: none; }
+      .team-card:nth-child(3) { border-top: 1px solid var(--border-strong); }
+      .team-card:nth-child(4) { border-top: 1px solid var(--border-strong); border-right: none; }
+    }
+    @media (max-width: 900px) {
+      nav { padding: 18px 24px; }
+      .nav-links { display: none; }
+      .hero { padding: 116px 24px 0; }
+      section { padding: 72px 24px; }
+      .dayinlife { padding: 72px 24px; }
+      .services-grid, .steps-grid, .testimonials-grid, .results-strip { grid-template-columns: 1fr; }
+      .service-col, .step, .testimonial-card, .result-card { border-right: none; border-bottom: 1px solid var(--border-strong); }
+      .service-col:last-child, .step:last-child, .testimonial-card:last-child, .result-card:last-child { border-bottom: none; }
+      .packages-grid { grid-template-columns: 1fr; }
+      .package-card { border-right: none; border-bottom: 1px solid var(--border-strong); }
+      .package-card:last-child { border-bottom: none; }
+      .apply-inner { grid-template-columns: 1fr; gap: 52px; }
+      .dayinlife-inner { grid-template-columns: 1fr; gap: 48px; }
+      .hero-stats { grid-template-columns: repeat(2, 1fr); }
+      .stat:nth-child(2) { border-right: none; }
+      .stat:nth-child(3) { border-top: 1px solid var(--border-mid); }
+      .stat:nth-child(4) { border-top: 1px solid var(--border-mid); border-right: none; }
+      .hero-sub { grid-template-columns: 1fr; gap: 28px; }
+      .hero-actions { align-items: flex-start; }
+      .hero-micro { text-align: left; }
+      footer { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .team-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .packages-grid { grid-template-columns: 1fr; }
+      .package-card { border-right: none !important; }
+      .hero-stats { grid-template-columns: 1fr 1fr; }
+      .team-grid { grid-template-columns: 1fr; }
+      .team-card { border-right: none; border-bottom: 1px solid var(--border-strong); }
+      .team-card:last-child { border-bottom: none; }
+    }
+
+    /* ─── SKIP LINK ────────────────────────── */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 16px;
+      z-index: 9999;
+      padding: 12px 20px;
+      background: var(--acid);
+      color: var(--black);
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      transition: top 0.2s;
+    }
+    .skip-link:focus { top: 16px; }
+
+    /* ─── REDUCED MOTION ────────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration:        0.001ms !important;
+        animation-iteration-count: 1       !important;
+        transition-duration:       0.001ms !important;
+        transition-delay:          0s      !important;
+      }
+      .ticker-track,
+      .sysmap-ticker-track,
+      .diag-orbit-ring,
+      .diag-center-pulse,
+      .node-glow,
+      .diag-running-txt { animation: none !important; }
+      .diag-node-group  { opacity: 1 !important; }
+      .reveal           { opacity: 1 !important; transform: none !important; }
+    }
+
+    /* ─── CLIENT PORTAL SECTION ──────────────── */
+    .portal-section {
+      background: #0D0D0D;
+      background-image: radial-gradient(ellipse 900px 700px at 72% 35%, rgba(204,255,0,0.055) 0%, transparent 68%);
+      border-top: 1px solid rgba(204,255,0,0.15) !important;
+      overflow: visible;
+    }
+
+    /* two-col grid */
+    .portal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.55fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    /* ── LEFT: story column ── */
+    .portal-heading {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(40px, 5vw, 72px);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 0.95;
+      letter-spacing: -0.025em;
+      margin-bottom: 24px;
+    }
+    .portal-intro {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--gray-light);
+      line-height: 1.75;
+      max-width: 380px;
+    }
+    .portal-cs-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--acid-dim);
+      border: 1px solid rgba(204,255,0,0.22);
+      border-radius: 20px;
+      padding: 8px 16px;
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      color: var(--acid);
+      text-transform: uppercase;
+      margin: 28px 0;
+    }
+    .portal-cs-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--acid);
+      box-shadow: 0 0 6px var(--acid);
+      animation: portalPulse 2s ease-in-out infinite;
+    }
+    @keyframes portalPulse { 0%,100%{opacity:1} 50%{opacity:0.35} }
+
+    /* numbered steps */
+    .portal-steps { margin-bottom: 40px; }
+    .portal-step {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 16px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+    .portal-step:first-child { border-top: 1px solid var(--border); }
+    .ps-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      color: var(--acid);
+      padding-top: 2px;
+    }
+    .ps-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.01em;
+      margin-bottom: 5px;
+    }
+    .ps-desc {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--gray);
+      line-height: 1.65;
+    }
+
+    .portal-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--acid);
+      color: #080808;
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 14px 26px;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .portal-cta:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    /* ── RIGHT: device stack ── */
+    .portal-right { position: relative; }
+
+    .portal-device-stack { position: relative; }
+
+    /* browser chrome */
+    .browser-frame {
+      background: #111;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow:
+        0 32px 80px rgba(0,0,0,0.7),
+        0 0 0 0.5px rgba(255,255,255,0.05);
+    }
+    .browser-bar {
+      height: 36px;
+      background: #1c1c1c;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      gap: 7px;
+    }
+    .bc-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .bc-red   { background: #FF5F57; }
+    .bc-amber { background: #FFBD2E; }
+    .bc-green { background: #28C840; }
+    .bc-url {
+      margin-left: 10px; flex: 1; max-width: 260px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 6px; height: 22px;
+      display: flex; align-items: center; padding: 0 10px;
+      font-family: 'Space Mono', monospace;
+      font-size: 9px; color: rgba(255,255,255,0.28); letter-spacing: 0.04em;
+    }
+    .browser-frame > img { width: 100%; display: block; }
+
+    /* floating phone — clips GIF to show just the phone shell */
+    .portal-phone-float {
+      position: absolute;
+      bottom: -28px;
+      right: -32px;
+      width: 168px;           /* display width */
+      height: 364px;          /* display height: 168/900 * 960 ≈ 179 → we crop height instead */
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.06);
+      z-index: 10;
+    }
+    /* The GIF is 900×960; phone shell is 390×844 centered at x≈255, y≈58.
+       We scale the img to 168px wide → scale = 168/900 = 0.187
+       Phone appears 390×0.187 = 73px wide — too small.
+       Better: display img at 390px wide (natural phone width) inside 168px container,
+       centered so only the phone shows. */
+    .portal-phone-float img {
+      display: block;
+      width: 380px;                      /* bigger than container → crops sides */
+      margin-left: -106px;               /* center phone: (380-168)/2 = 106 */
+      margin-top: -11px;                 /* trim top dark bar */
+    }
+
+    /* responsive */
+    @media (max-width: 1024px) {
+      .portal-grid { grid-template-columns: 1fr; gap: 48px; }
+      .portal-phone-float { display: none; }
+      .portal-intro { max-width: 100%; }
+    }
+    @media (max-width: 640px) {
+      .portal-heading { font-size: 40px; }
+    }
+  </style>
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "PlayBiig",
+    "url": "https://playbiig.com",
+    "logo": "https://playbiig.com/logo.png",
+    "description": "PlayBiig is an AI-powered content agency built exclusively for fashion, beauty, and tech founders. 9 specialized AI systems run your brand's content end-to-end — strategy, writing, visuals, scheduling, and optimization.",
+    "foundingDate": "2024",
+    "serviceArea": {
+      "@type": "Place",
+      "name": "Worldwide"
+    },
+    "knowsAbout": [
+      "AI content marketing",
+      "social media management",
+      "brand content strategy",
+      "fashion marketing",
+      "beauty brand marketing",
+      "tech startup marketing"
+    ],
+    "offers": {
+      "@type": "Service",
+      "name": "AI Content Agency",
+      "description": "End-to-end AI-powered content production, scheduling, and optimization for fashion, beauty, and tech brands.",
+      "provider": {
+        "@type": "Organization",
+        "name": "PlayBiig"
+      }
+    },
+    "sameAs": [
+      "https://twitter.com/playbiig",
+      "https://instagram.com/playbiig"
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ── NAV ──────────────────────────────── -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <nav aria-label="Primary navigation">
+    <a href="/" class="nav-logo">PLAY<span>BIIG</span></a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#packages">Packages</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#apply">Apply</a></li>
+    </ul>
+    <a href="#apply" class="nav-cta">Apply now</a>
+  </nav>
+
+  <main id="main-content">
+
+  <!-- ── HERO ─────────────────────────────── -->
+  <section class="hero" style="border-top:none; padding-bottom:0;">
+    <p class="hero-eyebrow">The AI Agency for Fashion, Beauty &amp; Tech Founders</p>
+    <h1 class="hero-headline">
+      <span class="line"><span class="line-inner">YOUR CONTENT.</span></span>
+      <span class="line"><span class="line-inner accent">RUNNING.</span></span>
+      <span class="line"><span class="line-inner">ALWAYS.</span></span>
+    </h1>
+    <div class="hero-sub">
+      <p class="hero-desc">
+        PlayBiig encodes your brand voice, visual identity, and content rules
+        into an AI that runs your social every single day — generating, approving,
+        and protecting every post exactly the way you'd run it yourself,
+        if you had an army.
+      </p>
+      <div class="hero-actions">
+        <div class="hero-action-row">
+          <a href="#apply" class="btn-primary">Apply now</a>
+          <a href="#services" class="btn-ghost">See how it works</a>
+        </div>
+        <p class="hero-micro">We cap at 12 clients · Spots currently open</p>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-value">9<span class="unit">×</span></div>
+        <div class="stat-label">AI Specialists on your brand</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">2<span class="unit">hr</span></div>
+        <div class="stat-label">Your brand is reviewed &amp; optimized</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">100<span class="unit">%</span></div>
+        <div class="stat-label">Human-approved before it goes live</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">24<span class="unit">/7</span></div>
+        <div class="stat-label">Always on. Never offline.</div>
+      </div>
+    </div>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span class="ticker-item"><span class="dot">●</span>Content posted while you slept</span>
+        <span class="ticker-item"><span class="dot">●</span>Calendar full for 3 weeks</span>
+        <span class="ticker-item"><span class="dot">●</span>Zero brand incidents</span>
+        <span class="ticker-item"><span class="dot">●</span>Trends monitored daily</span>
+        <span class="ticker-item"><span class="dot">●</span>You approved in 8 minutes</span>
+        <span class="ticker-item"><span class="dot">●</span>Competitors analyzed weekly</span>
+        <span class="ticker-item"><span class="dot">●</span>Kill switch always available</span>
+        <span class="ticker-item"><span class="dot">●</span>No freelancer to brief</span>
+        <span class="ticker-item"><span class="dot">●</span>Monthly performance report</span>
+        <span class="ticker-item"><span class="dot">●</span>Brand voice: never compromised</span>
+        <!-- duplicate for seamless loop -->
+        <span class="ticker-item"><span class="dot">●</span>Content posted while you slept</span>
+        <span class="ticker-item"><span class="dot">●</span>Calendar full for 3 weeks</span>
+        <span class="ticker-item"><span class="dot">●</span>Zero brand incidents</span>
+        <span class="ticker-item"><span class="dot">●</span>Trends monitored daily</span>
+        <span class="ticker-item"><span class="dot">●</span>You approved in 8 minutes</span>
+        <span class="ticker-item"><span class="dot">●</span>Competitors analyzed weekly</span>
+        <span class="ticker-item"><span class="dot">●</span>Kill switch always available</span>
+        <span class="ticker-item"><span class="dot">●</span>No freelancer to brief</span>
+        <span class="ticker-item"><span class="dot">●</span>Monthly performance report</span>
+        <span class="ticker-item"><span class="dot">●</span>Brand voice: never compromised</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SERVICES ──────────────────────────── -->
+  <section id="services">
+    <div class="section-label">01 — What we do</div>
+    <div class="services-grid">
+
+      <div class="service-col">
+        <div class="service-number">01 — Brand Setup</div>
+        <h3 class="service-heading">We<br>Build</h3>
+        <p class="service-desc">
+          We extract your brand voice, visual identity, and content rules —
+          and encode them into an AI that never forgets and never goes
+          off-script. This is the foundation that governs everything we
+          create for you.
+        </p>
+        <ul class="service-items">
+          <li>Brand Blueprint document</li>
+          <li>Brand voice + content rules</li>
+          <li>Visual identity architecture</li>
+          <li>Month 1 content brief</li>
+          <li>Platform + audience strategy</li>
+        </ul>
+      </div>
+
+      <div class="service-col">
+        <div class="service-number">02 — Content Operations</div>
+        <h3 class="service-heading">We<br>Run</h3>
+        <p class="service-desc">
+          We generate, calibrate, and deploy your content every single month
+          — informed by live trend intelligence and adapted in real time
+          to what's working for your brand and audience.
+        </p>
+        <ul class="service-items">
+          <li>Monthly content calendar</li>
+          <li>Caption + creative direction</li>
+          <li>DM and comment management</li>
+          <li>Competitor + trend scanning</li>
+          <li>Monthly performance reports</li>
+        </ul>
+      </div>
+
+      <div class="service-col">
+        <div class="service-number">03 — Protection Layer</div>
+        <h3 class="service-heading">We<br>Protect</h3>
+        <p class="service-desc">
+          Every piece of content passes through a safety layer before it
+          reaches your audience. Brand drift, crisis assessment, and
+          approval gates — built in from day one, not bolted on.
+        </p>
+        <ul class="service-items">
+          <li>Content safety scoring</li>
+          <li>Brand drift detection</li>
+          <li>Approval queue with previews</li>
+          <li>Incident escalation protocol</li>
+          <li>Kill switch — instant halt</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── RESULTS ────────────────────────────── -->
+  <section id="results">
+    <div class="section-label">Client results — Placeholder · Your results replace these</div>
+    <div class="results-strip">
+
+      <div class="result-card">
+        <div class="result-stat">+47%</div>
+        <div class="result-label">Engagement increase in the first 60 days — with zero brand safety incidents.</div>
+        <div class="result-brand">
+          <div class="result-avatar">
+            <!-- Replace with client photo: <img src="client1.jpg" alt=""> -->
+            <span class="photo-placeholder" aria-hidden="true">PH</span>
+          </div>
+          [Brand Name] · Fashion · Content Engine
+        </div>
+      </div>
+
+      <div class="result-card">
+        <div class="result-stat">22 posts</div>
+        <div class="result-label">Queued, approved, and ready to go — reviewed by the founder in under 10 minutes.</div>
+        <div class="result-brand">
+          <div class="result-avatar">
+            <!-- Replace with client photo: <img src="client2.jpg" alt=""> -->
+            <span class="photo-placeholder" aria-hidden="true">PH</span>
+          </div>
+          [Brand Name] · Beauty · Full Stack
+        </div>
+      </div>
+
+      <div class="result-card">
+        <div class="result-stat">3 wks</div>
+        <div class="result-label">Content planned and approved before the month even started — founder hasn't touched a caption since.</div>
+        <div class="result-brand">
+          <div class="result-avatar">
+            <!-- Replace with client photo: <img src="client3.jpg" alt=""> -->
+            <span class="photo-placeholder" aria-hidden="true">PH</span>
+          </div>
+          [Brand Name] · Tech · Social Engine
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── PACKAGES ───────────────────────────── -->
+  <section id="packages">
+    <div class="section-label">02 — Packages &amp; Pricing</div>
+    <div class="packages-grid">
+
+      <div class="package-card">
+        <div class="package-badge hidden">—</div>
+        <div class="package-name">Brand Blueprint</div>
+        <div class="package-price">$2,500</div>
+        <div class="package-period">One-time · free with 3-mo commit</div>
+        <div class="package-divider"></div>
+        <div class="package-desc">Full brand audit, brand voice extraction, visual identity architecture, content pillars, and Month 1 brief. Skip the fee when you commit to 3 months — that's how confident we are.</div>
+      </div>
+
+      <div class="package-card">
+        <div class="package-badge hidden">—</div>
+        <div class="package-name">Social Engine</div>
+        <div class="package-price">$2–3K</div>
+        <div class="package-period">Per month</div>
+        <div class="package-divider"></div>
+        <div class="package-desc">Content calendar, captions, DM and comment management, trend monitoring, and monthly performance reporting.</div>
+      </div>
+
+      <div class="package-card coming-soon">
+        <div class="package-badge">Coming soon</div>
+        <div class="package-name">Content Engine</div>
+        <div class="package-price">$4,500–7K</div>
+        <div class="package-period">Per month</div>
+        <div class="package-divider"></div>
+        <div class="package-desc">Full content production — copy, creative direction, media briefs, trend intelligence, campaign strategy, and detailed reporting.</div>
+      </div>
+
+    </div>
+
+    <!-- Roadmap strip -->
+    <div class="roadmap-strip">
+      <div class="roadmap-label">In development</div>
+      <div class="roadmap-items">
+        <span class="roadmap-item">Email Engine</span>
+        <span class="roadmap-item">Founder Voice</span>
+        <span class="roadmap-item">Ad Creative</span>
+        <span class="roadmap-item">Creator Briefs</span>
+        <span class="roadmap-item">Drop Machine</span>
+        <span class="roadmap-item">Full Stack</span>
+      </div>
+    </div>
+
+    <!-- Mid-page CTA -->
+    <div class="mid-cta reveal">
+      <div>
+        <div class="mid-cta-text">Not sure which fits? We'll figure it out together.</div>
+        <div class="mid-cta-sub">No commitment required · Response within 48 hours</div>
+      </div>
+      <a href="#apply" class="btn-primary">Apply now →</a>
+    </div>
+  </section>
+
+  <!-- ── HOW IT WORKS ───────────────────────── -->
+  <section id="how">
+    <div class="section-label">03 — How it works</div>
+    <div class="steps-grid">
+
+      <div class="step">
+        <div class="step-number">01</div>
+        <h4 class="step-title">Brand Deep Dive</h4>
+        <p class="step-desc">
+          We ingest your brand — strategy docs, visual references, past
+          content, competitive landscape — and encode it all into a living
+          intelligence system. This single source of truth governs every
+          piece of content we make for you.
+        </p>
+        <div class="step-tag">Brand Onboarding</div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">02</div>
+        <h4 class="step-title">Content on Autopilot</h4>
+        <p class="step-desc">
+          Your calendar is generated monthly, calibrated to your content
+          pillars, trending formats, and platform priorities. Every post is
+          scored for quality and brand alignment before it reaches your
+          approval queue.
+        </p>
+        <div class="step-tag">Content Production</div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">03</div>
+        <h4 class="step-title">Safety First</h4>
+        <p class="step-desc">
+          Nothing goes live without passing our protection layer. Brand drift
+          is flagged and escalated. Risky DMs are scored before you see
+          them. You have a kill switch that halts all output instantly,
+          no questions asked.
+        </p>
+        <div class="step-tag">Brand Protection</div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">04</div>
+        <h4 class="step-title">Always On</h4>
+        <p class="step-desc">
+          Your brand is reviewed and optimized every two hours — adjusting
+          strategy, flagging opportunities, and escalating only what
+          genuinely needs your attention. You approve. We execute.
+          Your content never stops.
+        </p>
+        <div class="step-tag">Always-On Intelligence</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── SYSTEM MAP ────────────────────────────── -->
+  <section class="sysmap-section" id="system">
+    <div class="section-label">Under the hood — 9 specialists, one continuous system</div>
+    <div class="sysmap-header reveal">
+      <h2>THE SYSTEM<br>RUNNING<br>YOUR BRAND</h2>
+      <p>9 specialized AI systems working in parallel — each owning a distinct layer of your brand, coordinated by a central intelligence that never stops. Click any node to learn what it does.</p>
+    </div>
+
+    <div class="sysmap-diagram" id="sysmap-diagram">
+      <svg id="sysmap-svg" class="sysmap-svg" viewBox="0 0 1200 650"
+           xmlns="http://www.w3.org/2000/svg"
+           role="img"
+           aria-label="PlayBiig AI content system — 9 specialized AI agents coordinated by a central engine">
+        <!-- Built by JS -->
+      </svg>
+      <div class="sysmap-ticker-wrap" aria-hidden="true">
+        <div class="sysmap-ticker-track" id="sysmap-ticker"></div>
+      </div>
+    </div>
+
+    <div class="sysmap-info" id="sysmap-info">
+      <div class="sysmap-info-empty" id="si-empty">
+        <span class="sysmap-info-hint">↑ Click any node to see what it does</span>
+      </div>
+      <div class="sysmap-info-panel" id="si-panel" style="display:none">
+        <div class="sysmap-info-left">
+          <div class="si-idx"  id="si-idx"></div>
+          <div class="si-name" id="si-name"></div>
+          <div class="si-tag"  id="si-tag"></div>
+        </div>
+        <div class="sysmap-info-right">
+          <div class="si-desc" id="si-desc"></div>
+          <div class="si-metric">
+            <span class="si-gem">◆</span>
+            <span id="si-metric"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CLIENT PORTAL ─────────────────────────── -->
+  <section class="portal-section" id="portal">
+    <div class="section-label">The client portal — Your brand, from the inside</div>
+
+    <div class="portal-grid">
+
+      <!-- LEFT: story column -->
+      <div class="portal-left">
+        <h2 class="portal-heading">COMPLETE<br>BRAND<br>VISIBILITY.</h2>
+        <p class="portal-intro">We built you a dashboard. Every PLAYBIIG client gets their own real-time portal — no inbox threads, no guessing, no waiting for an update.</p>
+
+        <div class="portal-cs-pill">
+          <span class="portal-cs-dot"></span>
+          Client Portal — Coming Soon
+        </div>
+
+        <div class="portal-steps">
+          <div class="portal-step">
+            <div class="ps-num">01</div>
+            <div>
+              <div class="ps-title">Brand Health Score</div>
+              <div class="ps-desc">A live AI score tracking voice consistency, on-time delivery, and content quality. Always up to date — no mystery about how things are going.</div>
+            </div>
+          </div>
+          <div class="portal-step">
+            <div class="ps-num">02</div>
+            <div>
+              <div class="ps-title">Content Queue</div>
+              <div class="ps-desc">Every deliverable visible in one place — status, priority, due date. No Slack threads, no DMs, no chasing anyone.</div>
+            </div>
+          </div>
+          <div class="portal-step">
+            <div class="ps-num">03</div>
+            <div>
+              <div class="ps-title">AI Flag Detection</div>
+              <div class="ps-desc">Off-brand language, tone shifts, and deadline risks caught automatically before anything goes live or gets approved.</div>
+            </div>
+          </div>
+        </div>
+
+        <a href="#apply" class="portal-cta">Get Early Access →</a>
+      </div>
+
+      <!-- RIGHT: device stack -->
+      <div class="portal-right">
+        <div class="portal-device-stack">
+          <div class="browser-frame reveal">
+            <div class="browser-bar">
+              <span class="bc-dot bc-red"></span>
+              <span class="bc-dot bc-amber"></span>
+              <span class="bc-dot bc-green"></span>
+              <div class="bc-url">app.playbiig.com / dashboard</div>
+            </div>
+            <img src="portal-demo-light.gif" alt="PLAYBIIG client portal — Brand Overview, Content Queue, and AI Flag Detection" loading="lazy">
+          </div>
+          <div class="portal-phone-float">
+            <img src="portal-demo-mobile.gif" alt="PLAYBIIG client portal on mobile" loading="lazy">
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+    <!-- ── DAY IN THE LIFE ────────────────────── -->
+  <section class="dayinlife" style="border-top: 1px solid rgba(8,8,8,0.1);">
+    <div class="section-label" style="color:rgba(8,8,8,0.4);">What it actually feels like</div>
+    <div class="dayinlife-inner">
+      <div class="dayinlife-left reveal">
+        <h2>A MONDAY<br>MORNING<br>WITH<br>PLAYBIIG</h2>
+        <p>This is what your week looks like when we're running. No briefing. No chasing. No wondering what to post.</p>
+      </div>
+      <div class="dayinlife-story reveal reveal-delay-1">
+        <div class="story-time">7:02 AM</div>
+        <div class="story-line">You wake up. <strong>Your content for the next three weeks is planned, written, and running.</strong> You didn't touch any of it.</div>
+
+        <div class="story-time">7:04 AM</div>
+        <div class="story-line">You open the PlayBiig app. <strong>One screen. Your full brand at a glance</strong> — what's queued, what's live, what's performing. No dashboard training required.</div>
+
+        <div class="story-time">7:06 AM</div>
+        <div class="story-line">You notice a caption you want to talk about. <strong>You send a quick message directly about that post</strong> — the team adjusts. Done in 20 seconds.</div>
+
+        <div class="story-time">7:08 AM</div>
+        <div class="story-line">You put your phone down. <strong>Your brand is fully operational for the week.</strong> If you ever need to stop everything instantly — the kill switch is right there. One tap.</div>
+
+        <div class="story-kicker">
+          You did not hire a content team.<br>
+          You did not brief a freelancer.<br>
+          You did not open Instagram once.<br><br>
+          That's PlayBiig.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TEAM ───────────────────────────────── -->
+  <section id="team">
+    <div class="section-label">The team behind your brand — Placeholder · Your photos + bios replace these</div>
+    <div class="team-grid">
+
+      <div class="team-card">
+        <div class="team-photo">
+          <!-- Replace with actual photo: <img src="team1.jpg" alt="Name"> -->
+          <div class="team-photo-placeholder">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <circle cx="20" cy="15" r="8" stroke="#555" stroke-width="1.5"/>
+              <path d="M4 36c0-8.837 7.163-16 16-16s16 7.163 16 16" stroke="#555" stroke-width="1.5"/>
+            </svg>
+            <span>Photo coming</span>
+          </div>
+        </div>
+        <div class="team-info">
+          <div class="team-name">[Your Name]</div>
+          <div class="team-role">Founder &amp; Creative Director</div>
+          <div class="team-bio">Brief bio goes here — your background, what you bring to the work, and why you built PlayBiig. Keep it tight: 2–3 sentences that build trust and personality.</div>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <div class="team-photo">
+          <!-- Replace with actual photo: <img src="team2.jpg" alt="Name"> -->
+          <div class="team-photo-placeholder">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <circle cx="20" cy="15" r="8" stroke="#555" stroke-width="1.5"/>
+              <path d="M4 36c0-8.837 7.163-16 16-16s16 7.163 16 16" stroke="#555" stroke-width="1.5"/>
+            </svg>
+            <span>Photo coming</span>
+          </div>
+        </div>
+        <div class="team-info">
+          <div class="team-name">[Team Member]</div>
+          <div class="team-role">Head of Content Strategy</div>
+          <div class="team-bio">Brief bio goes here — background, expertise, what they bring to client brands. 2–3 tight sentences.</div>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <div class="team-photo">
+          <!-- Replace with actual photo: <img src="team3.jpg" alt="Name"> -->
+          <div class="team-photo-placeholder">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <circle cx="20" cy="15" r="8" stroke="#555" stroke-width="1.5"/>
+              <path d="M4 36c0-8.837 7.163-16 16-16s16 7.163 16 16" stroke="#555" stroke-width="1.5"/>
+            </svg>
+            <span>Photo coming</span>
+          </div>
+        </div>
+        <div class="team-info">
+          <div class="team-name">[Team Member]</div>
+          <div class="team-role">Brand Intelligence Lead</div>
+          <div class="team-bio">Brief bio goes here — background, expertise, what they bring to client brands. 2–3 tight sentences.</div>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <div class="team-photo">
+          <!-- Replace with actual photo: <img src="team4.jpg" alt="Name"> -->
+          <div class="team-photo-placeholder">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <circle cx="20" cy="15" r="8" stroke="#555" stroke-width="1.5"/>
+              <path d="M4 36c0-8.837 7.163-16 16-16s16 7.163 16 16" stroke="#555" stroke-width="1.5"/>
+            </svg>
+            <span>Photo coming</span>
+          </div>
+        </div>
+        <div class="team-info">
+          <div class="team-name">[Team Member]</div>
+          <div class="team-role">Creative &amp; Visual Production</div>
+          <div class="team-bio">Brief bio goes here — background, expertise, what they bring to client brands. 2–3 tight sentences.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── APPLY ──────────────────────────────── -->
+  <section id="apply">
+    <div class="section-label">04 — Apply to work with us</div>
+    <div class="apply-inner">
+
+      <div class="apply-left reveal">
+        <h2>READY<br>TO <span class="accent">RUN?</span></h2>
+        <p>
+          We cap at 12 active clients. Tell us about your brand and we'll
+          be in touch within 48 hours to discuss fit and scope.
+          No pitch deck. No commitment required.
+        </p>
+        <div class="apply-note">
+          <span class="pulse-dot"></span>
+          2 of 12 spots currently open
+        </div>
+
+        <div class="apply-steps">
+          <div class="apply-steps-label">What happens after you apply</div>
+          <div class="apply-step">
+            <span class="apply-step-num">01 —</span>
+            <span class="apply-step-text"><strong>We review your application</strong> — usually within 24 hours.</span>
+          </div>
+          <div class="apply-step">
+            <span class="apply-step-num">02 —</span>
+            <span class="apply-step-text"><strong>30-minute intro call</strong> — we learn your brand, you ask us anything.</span>
+          </div>
+          <div class="apply-step">
+            <span class="apply-step-num">03 —</span>
+            <span class="apply-step-text"><strong>Custom scope + proposal</strong> — tailored to your package and goals.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="apply-right">
+        <form id="apply-form" action="https://formspree.io/f/YOUR-FORM-ID" method="POST">
+          <div class="form-field">
+            <label for="f-brand">Brand Name</label>
+            <input id="f-brand" type="text" name="brand" placeholder="Your brand name" required>
+          </div>
+          <div class="form-field">
+            <label for="f-website">Website</label>
+            <input id="f-website" type="url" name="website" placeholder="https://yourbrand.com">
+          </div>
+          <div class="form-field">
+            <label for="f-email">Email</label>
+            <input id="f-email" type="email" name="email" placeholder="you@yourbrand.com" required>
+          </div>
+          <div class="form-field">
+            <label for="f-package">Package Interest</label>
+            <select id="f-package" name="package">
+              <option value="" disabled selected>Select a package</option>
+              <option value="brand-blueprint">Brand Blueprint — $2,500 one-time</option>
+              <option value="social-engine">Social Engine — from $2K/mo</option>
+              <option value="content-engine-waitlist">Content Engine — join waitlist</option>
+              <option value="not-sure">Not sure yet — let's talk</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="f-message">Tell us about your brand</label>
+            <textarea id="f-message" name="message" rows="4" placeholder="What do you sell, who's your audience, and what's your biggest content challenge?"></textarea>
+          </div>
+          <button type="submit" class="form-submit">Submit application →</button>
+          <p class="form-friction">No commitment · 5-min application · We respond within 48 hours</p>
+        </form>
+
+        <div class="form-success" id="form-success" role="alert" aria-live="polite">
+          <h3>Application <span class="accent">received.</span></h3>
+          <p>We've got your details. Expect to hear from us within 48 hours — every application is reviewed personally.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  </main><!-- /#main-content -->
+
+  <!-- ── FOOTER ─────────────────────────────── -->
+  <footer aria-label="Site footer">
+    <div class="footer-logo">PLAY<span>BIIG</span></div>
+    <div class="footer-copy">© 2026 PlayBiig. All rights reserved.</div>
+    <nav aria-label="Footer navigation" class="footer-right">
+      <a href="#services">Services</a>
+      <a href="#packages">Pricing</a>
+      <a href="#team">Team</a>
+      <a href="#apply">Apply</a>
+      <a href="mailto:hello@playbiig.com">hello@playbiig.com</a>
+    </nav>
+  </footer>
+
+  <script>
+    /* ── Hero entrance ── */
+    window.addEventListener('DOMContentLoaded', () => {
+      const eyebrow = document.querySelector('.hero-eyebrow');
+      const inners  = document.querySelectorAll('.hero-headline .line-inner');
+      const sub     = document.querySelector('.hero-sub');
+      const stats   = document.querySelector('.hero-stats');
+
+      setTimeout(() => eyebrow.classList.add('visible'), 120);
+      inners.forEach((el, i) => {
+        setTimeout(() => el.classList.add('visible'), 320 + i * 130);
+      });
+      setTimeout(() => sub.classList.add('visible'),   720);
+      setTimeout(() => stats.classList.add('visible'), 920);
+    });
+
+    /* ── Scroll reveals — fire immediately if already in viewport ── */
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    const motionOK = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll(
+      '.service-col, .package-card, .step, .result-card, .testimonial-card, .team-card, .reveal'
+    ).forEach(el => {
+      if (!motionOK) { el.classList.add('visible'); } // show immediately, no animation
+      else { revealObserver.observe(el); }
+    });
+
+    /* ── System Map v2 ── */
+    (function() {
+      var AGENTS = [
+        { l1:'Brand', l2:'Intelligence', tag:'Brand Voice',
+          name:'Brand Intelligence',
+          desc:'Encodes your brand voice, visual identity, tone boundaries, and content rules into the system. Every piece of content is verified against this layer before it exists.',
+          metric:'Single source of truth — continuously updated as your brand evolves' },
+        { l1:'Content', l2:'Engine', tag:'Content Production',
+          name:'Content Engine',
+          desc:'Generates posts, captions, threads, and campaign copy at scale — each piece calibrated to your tone, content pillars, and the native format of every platform.',
+          metric:'Produces your full monthly content calendar automatically, every month' },
+        { l1:'Media', l2:'Studio', tag:'Visual Identity',
+          name:'Media Studio',
+          desc:'Builds on-brand visuals and creative assets aligned to your aesthetic and identity guidelines. Your feed stays visually consistent without you touching a design tool.',
+          metric:'Synced directly with your visual identity and brand guidelines' },
+        { l1:'Platform', l2:'Distribution', tag:'Publishing',
+          name:'Platform Distribution',
+          desc:'Schedules and publishes across Instagram, TikTok, LinkedIn, X, and more — timing optimized per platform algorithm and tailored to your audience\'s behavior patterns.',
+          metric:'Manages publishing across 5+ platforms simultaneously, every single day' },
+        { l1:'Safety', l2:'Guardian', tag:'Brand Protection',
+          name:'Safety Guardian',
+          desc:'Reviews every piece of content for brand drift, tone misalignment, and reputational risk before publication. Nothing reaches your audience without clearing this layer.',
+          metric:'Full brand safety check on every piece of content, every time, no exceptions' },
+        { l1:'Trend', l2:'Scout', tag:'Cultural Intelligence',
+          name:'Trend Scout',
+          desc:'Monitors trending formats, cultural moments, category conversations, and competitor moves in your space — continuously — so your content always feels current and relevant.',
+          metric:'Scans thousands of signals daily across your industry and content category' },
+        { l1:'Performance', l2:'Analyst', tag:'Optimization',
+          name:'Performance Analyst',
+          desc:'Reads engagement, reach, and audience signals from every published piece, then feeds those learnings back into the content strategy to continuously improve output quality.',
+          metric:'Updates your content strategy every 2 hours based on live performance data' },
+        { l1:'Risk', l2:'Monitor', tag:'Brand Safety',
+          name:'Risk Monitor',
+          desc:'Detects brand drift, unexpected audience responses, and emerging risk signals before they escalate into real problems. Issues surface immediately — nothing slips through.',
+          metric:'Monitors your brand health and audience signals around the clock' }
+      ];
+      var CENTER = {
+        name:'Campaign Coordinator', tag:'Orchestration',
+        desc:'The central intelligence that coordinates all 9 specialists. Runs a continuous cycle — assessing brand health, directing each system, and surfacing only what genuinely needs your attention.',
+        metric:'Runs a full coordination cycle every 2 hours across all your active channels'
+      };
+      var TICKER = [
+        'Content Engine — 23 posts generated for next 7 days',
+        'Safety Guardian — Brand alignment verified on all queued content',
+        'Trend Scout — Emerging format identified in your category',
+        'Platform Distribution — 3 posts published across channels today',
+        'Performance Analyst — Engagement trending up this week',
+        'Risk Monitor — No active incidents · All clear',
+        'Campaign Coordinator — Full coordination cycle complete',
+        'Brand Intelligence — Voice profile current and calibrated',
+        'Media Studio — Visual assets updated to latest brand spec'
+      ];
+
+      var NS = 'http://www.w3.org/2000/svg';
+      function mk(tag, attrs, parent) {
+        var e = document.createElementNS(NS, tag);
+        for (var k in attrs) e.setAttribute(k, attrs[k]);
+        if (parent) parent.appendChild(e);
+        return e;
+      }
+      function txt(s, attrs, parent) { var e = mk('text', attrs, parent); e.textContent = s; return e; }
+
+      var svg = document.getElementById('sysmap-svg');
+      if (!svg) return;
+
+      // Layout
+      var VW=1200, VH=650, CX=600, CY=325, R=220, NR=36, CR=56;
+
+      // defs: glow filter
+      var defs = mk('defs',{},svg);
+      var flt  = mk('filter',{id:'smglow',x:'-60%',y:'-60%',width:'220%',height:'220%'},defs);
+      mk('feGaussianBlur',{in:'SourceGraphic',stdDeviation:'4',result:'b'},flt);
+      var fm = mk('feMerge',{},flt);
+      mk('feMergeNode',{in:'b'},fm);
+      mk('feMergeNode',{in:'SourceGraphic'},fm);
+
+      // Radial gradient bg
+      var rg = mk('radialGradient',{id:'smbg',cx:'50%',cy:'50%',r:'50%'},defs);
+      mk('stop',{offset:'0%','stop-color':'rgba(204,255,0,0.07)','stop-opacity':'1'},rg);
+      mk('stop',{offset:'100%','stop-color':'rgba(204,255,0,0)','stop-opacity':'0'},rg);
+
+      // Background glow ellipse
+      mk('ellipse',{cx:CX,cy:CY,rx:240,ry:200,fill:'url(#smbg)'},svg);
+
+      // Orbit dashed ring (spinning)
+      mk('circle',{'class':'diag-orbit-ring',cx:CX,cy:CY,r:R,fill:'none',stroke:'rgba(255,255,255,0.1)','stroke-width':'1','stroke-dasharray':'2 8'},svg);
+
+      // Lines container (under nodes)
+      var lineG = mk('g',{},svg);
+      var nodeG = mk('g',{},svg);
+
+      var lineEls = [];
+      var nodeEls = [];
+
+      AGENTS.forEach(function(a, i) {
+        var angle = (i * 2 * Math.PI / 8) - Math.PI/2;
+        var nx = CX + R * Math.cos(angle);
+        var ny = CY + R * Math.sin(angle);
+
+        // Connection line
+        var line = mk('line',{
+          x1:CX,y1:CY,x2:nx,y2:ny,
+          stroke:'rgba(255,255,255,0.09)',
+          'stroke-width':'1',
+          'stroke-dasharray':'3 6',
+          opacity:'0'
+        }, lineG);
+        lineEls.push(line);
+
+        // Node group
+        var g = mk('g',{'class':'diag-node-group','data-i':i,tabindex:'0','aria-label':a.name},nodeG);
+        g.style.transitionDelay = (i*0.07)+'s';
+        nodeEls.push(g);
+
+        // Outer glow ring (breathing pulse, behind main circle)
+        var glow = mk('circle',{'class':'node-glow',cx:nx,cy:ny,r:NR+11,
+          fill:'none',
+          stroke:'rgba(255,255,255,0.14)',
+          'stroke-width':'1.5'}, g);
+        glow.style.animationDelay = (i * 0.4) + 's';
+        glow.style.opacity = '0';
+
+        // Circle
+        mk('circle',{'class':'node-circle',cx:nx,cy:ny,r:NR,
+          fill:'rgba(255,255,255,0.07)',
+          stroke:'rgba(255,255,255,0.38)',
+          'stroke-width':'1'}, g);
+
+        // Index number
+        txt('0'+(i+1),{'class':'node-num',x:nx,y:ny,
+          'text-anchor':'middle','dominant-baseline':'middle',
+          'font-family':'Space Mono, monospace','font-size':'13',
+          fill:'rgba(255,255,255,0.4)'}, g);
+
+        // Label positioning — 16px radial gap from node edge, angle-aware line layout
+        // so the visual distance from bubble to nearest text line is always the same.
+        var cosA = Math.cos(angle);
+        var sinA = Math.sin(angle);
+        var ld   = R + NR + 16;            // attachment point 16px past node edge
+        var lx   = CX + ld * cosA;
+        var ly   = CY + ld * sinA;
+        var anchor = cosA > 0.3 ? 'start' : cosA < -0.3 ? 'end' : 'middle';
+
+        // Line heights: 17px between name lines, 15px name→tag
+        var l1y, l2y, tagy;
+        if (sinA < -0.45) {
+          // Upper nodes: block hangs above → tag (nearest line) is at the attachment point
+          tagy = ly;  l2y = tagy - 15;  l1y = l2y - 17;
+        } else if (sinA > 0.45) {
+          // Lower nodes: block hangs below → l1 (nearest line) starts just below attachment
+          l1y = ly + 13;  l2y = l1y + 17;  tagy = l2y + 15;
+        } else {
+          // Side nodes (left / right): block is vertically centred on the node's y
+          l1y = ny - 16;  l2y = l1y + 17;  tagy = l2y + 15;
+        }
+
+        txt(a.l1,{'class':'node-lbl',x:lx,y:l1y,
+          'text-anchor':anchor,'font-family':'Syne, sans-serif',
+          'font-size':'13','font-weight':'700',
+          fill:'rgba(242,240,236,0.92)'}, g);
+        txt(a.l2,{'class':'node-lbl',x:lx,y:l2y,
+          'text-anchor':anchor,'font-family':'Syne, sans-serif',
+          'font-size':'13','font-weight':'700',
+          fill:'rgba(242,240,236,0.92)'}, g);
+        txt(a.tag,{'class':'node-tag',x:lx,y:tagy,
+          'text-anchor':anchor,'font-family':'Space Mono, monospace',
+          'font-size':'9.5','letter-spacing':'0.8',
+          fill:'rgba(242,240,236,0.65)'}, g);
+      });
+
+      // Center node
+      var cg = mk('g',{'class':'diag-center-group',tabindex:'0',
+        role:'button','aria-label':'Campaign Coordinator — Orchestration: click to learn more'},svg);
+
+      // Pulse rings
+      mk('circle',{'class':'diag-center-pulse',cx:CX,cy:CY,r:CR,fill:'none',stroke:'#CCFF00','stroke-width':'1'},cg);
+      mk('circle',{'class':'diag-center-pulse d2',cx:CX,cy:CY,r:CR,fill:'none',stroke:'#CCFF00','stroke-width':'1'},cg);
+
+      // Main center circle
+      mk('circle',{'class':'center-circle',cx:CX,cy:CY,r:CR,
+        fill:'rgba(204,255,0,0.08)',stroke:'#CCFF00','stroke-width':'1.5'},cg);
+
+      // Center text
+      txt('PLAYBIIG',{x:CX,y:CY-9,'text-anchor':'middle','dominant-baseline':'middle',
+        'font-family':'Syne, sans-serif','font-size':'10','font-weight':'800',
+        fill:'#CCFF00','letter-spacing':'2'},cg);
+      txt('ENGINE',{x:CX,y:CY+7,'text-anchor':'middle','dominant-baseline':'middle',
+        'font-family':'Syne, sans-serif','font-size':'10','font-weight':'800',
+        fill:'#CCFF00','letter-spacing':'2'},cg);
+      txt('RUNNING',{'class':'diag-running-txt',x:CX,y:CY+23,'text-anchor':'middle','dominant-baseline':'middle',
+        'font-family':'Space Mono, monospace','font-size':'7',
+        fill:'rgba(204,255,0,0.5)'},cg);
+
+      // ── Signal dots (live data-flow particles) ───────────────────────────
+      var dotG    = mk('g', {'class':'diag-dot-layer'}, svg);
+      var dots    = [];
+      var dotPhase = AGENTS.map(function(_, i) { return i / 8; });
+      var dotLastTs = 0;
+      var dotStarted = false;
+
+      AGENTS.forEach(function(a, i) {
+        var dot = mk('circle', {r:'2.2', fill:'#CCFF00', opacity:'0', filter:'url(#smglow)'}, dotG);
+        dots.push(dot);
+      });
+
+      function stepDots(ts) {
+        var dt = Math.min(ts - dotLastTs, 50);
+        dotLastTs = ts;
+        var speed = 0.00011; // fraction of spoke length per ms → full traverse ~9 s
+        AGENTS.forEach(function(a, i) {
+          var angle = (i * 2 * Math.PI / 8) - Math.PI / 2;
+          var nx = CX + R * Math.cos(angle);
+          var ny = CY + R * Math.sin(angle);
+          dotPhase[i] = (dotPhase[i] + speed * dt) % 1;
+          var t  = dotPhase[i];
+          var te = Math.pow(t, 0.65); // ease: slower near center
+          var dx = CX + te * (nx - CX);
+          var dy = CY + te * (ny - CY);
+          var alpha = (t < 0.1 ? t / 0.1 : t > 0.82 ? (1 - t) / 0.18 : 1) * 0.8;
+          dots[i].setAttribute('cx', dx.toFixed(1));
+          dots[i].setAttribute('cy', dy.toFixed(1));
+          dots[i].setAttribute('opacity', alpha.toFixed(2));
+        });
+        requestAnimationFrame(stepDots);
+      }
+
+      // ── Interactivity ───────────────────────────────────────────────────
+      var siEmpty  = document.getElementById('si-empty');
+      var siPanel  = document.getElementById('si-panel');
+      var siIdx    = document.getElementById('si-idx');
+      var siName   = document.getElementById('si-name');
+      var siTag    = document.getElementById('si-tag');
+      var siDesc   = document.getElementById('si-desc');
+      var siMetric = document.getElementById('si-metric');
+      var activeI  = null;
+
+      function showInfo(idx, agent, num) {
+        siIdx.textContent    = 'SPECIALIST ' + num + ' OF 09';
+        siName.textContent   = agent.name;
+        siTag.textContent    = agent.tag;
+        siDesc.textContent   = agent.desc;
+        siMetric.textContent = agent.metric;
+        siEmpty.style.display = 'none';
+        siPanel.style.display = '';
+        siPanel.style.animation = 'none';
+        void siPanel.offsetWidth;
+        siPanel.style.animation = '';
+        if (window.innerWidth < 900) {
+          document.getElementById('sysmap-info').scrollIntoView({behavior:'smooth',block:'nearest'});
+        }
+      }
+      function clearActive() {
+        nodeEls.forEach(function(g,i){ g.classList.remove('sm-active'); lineEls[i].setAttribute('stroke','rgba(255,255,255,0.09)'); });
+      }
+
+      // ── Shimmer ping on hover ──────────────────────────────────────────────
+      function doShimmer(nx, ny, parentG) {
+        var s = mk('circle', {
+          'class':'node-shimmer-el', cx:nx, cy:ny, r:NR,
+          opacity:'0.85'
+        }, parentG);
+        var t0 = performance.now();
+        var dur = 520;
+        (function frame(ts) {
+          var p = Math.min((ts - t0) / dur, 1);
+          s.setAttribute('r',       (NR + p * NR * 0.75).toFixed(1));
+          s.setAttribute('opacity', ((1 - p) * 0.85).toFixed(2));
+          if (p < 1) { requestAnimationFrame(frame); }
+          else { if (s.parentNode) s.parentNode.removeChild(s); }
+        })(t0);
+      }
+
+      nodeEls.forEach(function(g, i) {
+        function toggle() {
+          if (activeI === i) {
+            clearActive(); activeI = null;
+            siPanel.style.display = 'none'; siEmpty.style.display = '';
+            return;
+          }
+          clearActive(); activeI = i;
+          g.classList.add('sm-active');
+          lineEls[i].setAttribute('stroke','#CCFF00');
+          lineEls[i].setAttribute('stroke-opacity','0.65');
+          showInfo(i, AGENTS[i], ('0'+(i+1)).slice(-2));
+        }
+        g.addEventListener('click', toggle);
+        g.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); } });
+        // Shimmer ping on hover
+        g.addEventListener('mouseenter', (function(idx) {
+          return function() {
+            var angle = (idx * 2 * Math.PI / 8) - Math.PI/2;
+            var nx = CX + R * Math.cos(angle);
+            var ny = CY + R * Math.sin(angle);
+            doShimmer(nx, ny, g);
+          };
+        })(i));
+      });
+
+      cg.addEventListener('click', function() {
+        clearActive(); activeI = null;
+        showInfo(null, CENTER, '09');
+      });
+      cg.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          clearActive(); activeI = null;
+          showInfo(null, CENTER, '09');
+        }
+      });
+
+      // ── Cursor: 3D tilt + proximity glow ──────────────────────────────────
+      var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var sysmapSection = document.getElementById('system');
+      var tiltTarget = {x:0, y:0};
+      var tiltCurrent = {x:0, y:0};
+      var tiltRAF = null;
+
+      function lerpTilt() {
+        tiltCurrent.x += (tiltTarget.x - tiltCurrent.x) * 0.09;
+        tiltCurrent.y += (tiltTarget.y - tiltCurrent.y) * 0.09;
+        var rx = tiltCurrent.y * 6;   // rotateX (vertical tilt)
+        var ry = tiltCurrent.x * 6;   // rotateY (horizontal tilt)
+        svg.style.transform = 'perspective(900px) rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg)';
+        tiltRAF = requestAnimationFrame(lerpTilt);
+      }
+
+      sysmapSection.addEventListener('mouseenter', function() {
+        if (!tiltRAF && !prefersReducedMotion) tiltRAF = requestAnimationFrame(lerpTilt);
+      });
+
+      sysmapSection.addEventListener('mouseleave', function() {
+        tiltTarget.x = 0; tiltTarget.y = 0;
+        // let lerp settle then stop
+        setTimeout(function() {
+          if (tiltRAF) { cancelAnimationFrame(tiltRAF); tiltRAF = null; }
+          svg.style.transform = '';
+        }, 700);
+        // Reset node glows
+        nodeEls.forEach(function(g) {
+          var gl = g.querySelector('.node-glow');
+          if (gl) gl.style.opacity = '';
+        });
+      });
+
+      sysmapSection.addEventListener('mousemove', function(e) {
+        var secRect = sysmapSection.getBoundingClientRect();
+        var svgRect = svg.getBoundingClientRect();
+        // Tilt: normalize cursor relative to section center → -1..1
+        var secCx = secRect.left + secRect.width  / 2;
+        var secCy = secRect.top  + secRect.height / 2;
+        tiltTarget.x = (e.clientX - secCx) / (secRect.width  / 2);
+        tiltTarget.y = (e.clientY - secCy) / (secRect.height / 2);
+
+        // Proximity glow: map cursor to SVG coords
+        var svgX = (e.clientX - svgRect.left) / svgRect.width  * VW;
+        var svgY = (e.clientY - svgRect.top)  / svgRect.height * VH;
+        nodeEls.forEach(function(g, idx) {
+          var ang = (idx * 2 * Math.PI / 8) - Math.PI / 2;
+          var nx = CX + R * Math.cos(ang);
+          var ny = CY + R * Math.sin(ang);
+          var dist = Math.sqrt((svgX - nx)*(svgX - nx) + (svgY - ny)*(svgY - ny));
+          var influence = Math.max(0, 1 - dist / 130); // 130-unit glow radius
+          var gl = g.querySelector('.node-glow');
+          if (gl && !g.classList.contains('sm-active')) {
+            gl.style.opacity = (influence * 0.9).toFixed(2);
+            gl.style.animationPlayState = influence > 0.05 ? 'paused' : '';
+          }
+        });
+      });
+
+      // Ticker
+      var track = document.getElementById('sysmap-ticker');
+      if (track) {
+        var items = TICKER.concat(TICKER);
+        track.innerHTML = items.map(function(t){ return '<span class="sysmap-ticker-item">'+t+'</span>'; }).join('');
+      }
+
+      // ── Scroll reveal ────────────────────────────────────────────────────
+      var diag = document.getElementById('sysmap-diagram');
+      var obs  = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (!entry.isIntersecting) return;
+          diag.classList.add('revealed');
+          lineEls.forEach(function(line, i) {
+            setTimeout(function(){
+              line.style.transition = 'opacity 0.5s ease';
+              line.setAttribute('opacity','1');
+            }, 150 + i*90);
+          });
+          // Start signal dot animation (skip for users who prefer reduced motion)
+          if (!dotStarted && !prefersReducedMotion) {
+            dotStarted = true;
+            dotLastTs = performance.now();
+            requestAnimationFrame(stepDots);
+          }
+          obs.unobserve(entry.target);
+        });
+      }, {threshold:0.15});
+      obs.observe(diag);
+
+    })();
+
+        /* ── Form ── */
+    document.getElementById('apply-form').addEventListener('submit', (e) => {
+      // If using Formspree, remove preventDefault — form will submit naturally.
+      // Keep this block only for local testing without a backend.
+      if (document.getElementById('apply-form').action.includes('YOUR-FORM-ID')) {
+        e.preventDefault();
+        document.getElementById('apply-form').style.display = 'none';
+        const success = document.getElementById('form-success');
+        success.style.display = 'block';
+        success.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    });
+  </script>
+
+</body>
+</html>
